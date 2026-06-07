@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Computers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="products">
+    <a class="exit-button" href="index.html">Exit</a>
+    <div class="products-wrapper">
+        <div class="carousel">
+            <div class="slides"></div>
+            <div class="controls">
+                <button class="prev">◀</button>
+                <button class="next">▶</button>
+            </div>
+        </div>
+        <h1>Computers — 20 products</h1>
+        <div class="products-grid"></div>
+    </div>
+    <script>
+        (function(){
+            const carousel = document.querySelector('.carousel');
+            const slides = carousel.querySelector('.slides');
+            const featured = ['Ultrabook','Gaming Laptop','Workstation','2-in-1','Budget Laptop'];
+            featured.forEach((t,i)=>{
+                const s = document.createElement('div'); s.className='slide';
+                s.innerHTML = `<div class="thumb">${t}</div><div class="meta"><h3>${t}</h3><p>Featured computer ${i+1}</p></div>`;
+                slides.appendChild(s);
+            });
+            let idx=0, total=featured.length; function show(i){ slides.style.transform = `translateX(-${i*100}%)`; }
+            carousel.querySelector('.next').addEventListener('click', ()=>{ idx=(idx+1)%total; show(idx); });
+            carousel.querySelector('.prev').addEventListener('click', ()=>{ idx=(idx-1+total)%total; show(idx); });
+            let auto = setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500);
+            carousel.addEventListener('mouseenter', ()=>clearInterval(auto));
+            carousel.addEventListener('mouseleave', ()=> auto=setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500));
+        })();
+
+        (function(){
+            const items = [
+                ['ThinkPad X1', 1699, 'https://tse3.mm.bing.net/th/id/OIP.zew_ntPyIs-HiF4mWJQ_bgHaFj?rs=1&pid=ImgDetMain&o=7&rm=3'],['MacBook Pro 14', 370999, 'https://tse2.mm.bing.net/th/id/OIP.rkt4Fe1x8j78G-a4i4cAmgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3'],['MacBook Air', 180000, 'https://th.bing.com/th/id/R.574cc7073bafadd56e91f0bc0e634d34?rik=HF6QPQAteuXEnQ&pid=ImgRaw&r=0'],['Dell XPS 13', 300000, 'https://th.bing.com/th?id=OIF.BCr9KY1n%2fLfpq9l%2bX%2fzLZQ&rs=1&pid=ImgDetMain&o=7&rm=3'],['Surface Laptop', 300000, 'https://tse1.mm.bing.net/th/id/OIP.N0N4_loywhNikPlFBw76BQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3'],
+                ['ZenBook Pro', 500000, 'https://tse4.mm.bing.net/th/id/OIP.N5N3erkhdDKmXvqR-nDdmQHaFz?rs=1&pid=ImgDetMain&o=7&rm=3'],['ROG Strix', 600000, 'https://dlcdnwebimgs.asus.com/files/media/E16CF64B-339C-4BE7-A03A-C49389ABCF43/v1/img/gaming/pd.jpg'],['Lenovo Legion Pro 5i Gen 9', 300000, 'https://m.media-amazon.com/images/I/714ofHzKviL._AC_.jpg'],['Mac Mini', 120000, 'https://static1.xdaimages.com/wordpress/wp-content/uploads/2024/11/mac-mini-m4-stand-and-hub.jpeg'],['iMac 24', 320000, 'https://tse1.mm.bing.net/th/id/OIP.RscDhmwxsZOCaGuyELNSewHaEK?rs=1&pid=ImgDetMain&o=7&rm=3'],
+                ['HP Envy', 180000, 'https://tse1.explicit.bing.net/th/id/OIP.xb-X7yhp6Dt8ze1jNolj0QHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'],['Acer Swift', 300000, 'https://laptopmedia.com/wp-content/uploads/2024/07/acer-swift-go-14-sfg14-73t-with-fingerprint-with-backlit-wp-logo-pure-silver-03-custom-scaled-e1721650623751.jpg'],['Chromebook', 299],['Precision', 1399],['ThinkCentre', 599],
+                ['IdeaPad', 499],['Pixelbook', 999],['Blade 15', 1899],['Surface Pro', 999],['PowerBook', 1599]
+            ];
+            const grid = document.querySelector('.products-grid');
+            items.forEach(([name,price,imgUrl])=>{
+                const imageUrl = imgUrl || `fallback-image-path.jpg`;
+                const card = document.createElement('div');
+                card.className='product-card';
+                card.innerHTML = `<div class="product-img"><img src="${imageUrl}" alt="${name}" loading="lazy"></div><div class="product-title">${name}</div><div class="product-price">Ksh ${price.toLocaleString()}</div>`;
+                grid.appendChild(card);
+            });
+        })();
+    </script>
+</body>
+</html>

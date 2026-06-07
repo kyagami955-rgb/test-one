@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Electronics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="products">
+    <a class="exit-button" href="index.html">Exit</a>
+    <div class="products-wrapper">
+        <div class="carousel">
+            <div class="slides"></div>
+            <div class="controls">
+                <button class="prev">◀</button>
+                <button class="next">▶</button>
+            </div>
+        </div>
+        <h1>Electronics — 20 products</h1>
+        <div class="products-grid"></div>
+    </div>
+    <script>
+        (function(){
+            const carousel = document.querySelector('.carousel');
+            const slides = carousel.querySelector('.slides');
+            const featured = ['Smart Home','Wearable','Drone','Camera','TV'];
+            featured.forEach((t,i)=>{
+                const s = document.createElement('div'); s.className='slide';
+                s.innerHTML = `<div class="thumb">${t}</div><div class="meta"><h3>${t}</h3><p>Featured gadget ${i+1}</p></div>`;
+                slides.appendChild(s);
+            });
+            let idx=0, total=featured.length; function show(i){ slides.style.transform = `translateX(-${i*100}%)`; }
+            carousel.querySelector('.next').addEventListener('click', ()=>{ idx=(idx+1)%total; show(idx); });
+            carousel.querySelector('.prev').addEventListener('click', ()=>{ idx=(idx-1+total)%total; show(idx); });
+            let auto = setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500);
+            carousel.addEventListener('mouseenter', ()=>clearInterval(auto));
+            carousel.addEventListener('mouseleave', ()=> auto=setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500));
+        })();
+
+        (function(){
+            const items = [
+                ['Smart Speaker', 10000, 'https://media.wired.com/photos/65d8da9ff620a7044c2de43a/191:100/w_2580,c_limit/Best-Smart-Speakers-Gear.jpg'],['Smart Light', 1200, 'https://tse4.mm.bing.net/th/id/OIP.j625qqNKGIh3Nebo2h56xwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'],['Action Cam', 10000, 'https://tse3.mm.bing.net/th/id/OIP.3ka6CigViPZ7N3cpOCj0MgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'],['4K Drone', 70000, 'https://m.media-amazon.com/images/I/61fbYPFOoSL._AC_.jpg'],['Mirrorless Cam', 999, 'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1ttfap.img?w=1000&h=667&m=4&q=85'],
+                ['Bluetooth Tracker', 3500, 'https://th.bing.com/th/id/R.b1f4b2a6bf6c68c412ac4066bfb74ae8?rik=0SJhB63UVZpwcQ&pid=ImgRaw&r=0'],['Smartwatch',2000, 'https://5.imimg.com/data5/SELLER/Default/2024/3/402208972/RE/JK/SO/150588567/i8-pro-max-smart-watch-500x500.jpg'],['eReader', 41000, 'https://cdn.shopify.com/s/files/1/0894/8666/products/IO_Angle_Black_EN_1078x1078.jpg?v=1633066204'],['Portable SSD 1TB', 35000, 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6427/6427555cv11d.jpg'],['Router AX', 7500, 'https://m.media-amazon.com/images/I/51lJCW9IsiL._AC_.jpg'],
+                ['Streaming Stick', 10000, 'https://streamdiag.com/wp-content/uploads/image-351.png'],['Wireless Charger', 5500, 'https://m.media-amazon.com/images/I/71c9U4sdMSL._AC_SL1500_.jpg'],['Fitness Band', 8000, 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6510/6510163_sd.jpg'],['Dash Cam', 30000, 'https://m.media-amazon.com/images/I/819O6zA9i0L._AC_SL1500_.jpg'],['Noise Meter', 15000, 'https://i0.wp.com/ennologic.com/wp-content/uploads/2017/02/Sound-Level-Meter-eS440A-front-view-1600x1600.jpg?fit=1600%2C1600&ssl=1'],
+                ['Projector', 30000, 'https://techfrogy.com/wp-content/uploads/2025/05/Essential-How-To-Guide-For-Creating-The-Perfect-Home-Theater-Projector-Setup-1536x1024.jpg'],['Laser Mouse', 16000000, 'https://img.freepik.com/premium-vector/closeup-optical-laser-mouse-isolated-white_1251122-1783.jpg?w=2000'],['Mechanical KB', 18000, 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6425/6425364cv11d.jpg'],['USB-C Hub', 6500, 'https://m.media-amazon.com/images/I/71Pw5IVeEeL._AC_.jpg'],['Portable Speaker', 7000, 'https://m.media-amazon.com/images/I/718yxonHN8L._AC_.jpg']
+            ];
+            const grid = document.querySelector('.products-grid');
+            items.forEach(([name,price,imgUrl])=>{
+                const imageUrl = imgUrl || `fallback-image-path.jpg`;
+                const card = document.createElement('div');
+                card.className='product-card';
+                card.innerHTML = `<div class="product-img"><img src="${imageUrl}" alt="${name}" loading="lazy"></div><div class="product-title">${name}</div><div class="product-price">Ksh ${price.toLocaleString()}</div>`;
+                grid.appendChild(card);
+            });
+        })();
+    </script>
+</body>
+</html>

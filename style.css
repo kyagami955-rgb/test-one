@@ -1,0 +1,172 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#000;
+    overflow:auto;
+}
+.container {
+    position:absolute;
+    top:20%;
+    height:90%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.circle {
+    position:absolute;
+    background:transparent;
+    width:calc(var(--i) * 2.5vmin);
+    aspect-ratio:1;
+    border-radius:50%;
+    border:3px solid rgb(0, 255, 13);
+    transform-style:preserve-3d;
+    transform:rotateX(70deg) translateZ(50px);
+    animation: animate 3s ease-in-out calc(var(--i) * 0.08s) infinite;
+}
+@keyframes animate {
+    0%,
+    100% {
+        transform:rotateX(70deg) translateZ(50px) translateY(0);
+        filter: hue-rotate(0);
+    }
+    50% {
+
+        transform:rotateX(70deg) translateZ(50px) translateY(-50vmin);
+        filter: hue-rotate(360deg);
+    }
+}
+.buttons {
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:20px;
+    display:flex;
+    gap:12px;
+    z-index:200;
+}
+.cat-button{
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:8px;
+    color:#000;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.cat-button:hover{
+    transform:translateY(-6px) scale(1.03);
+    box-shadow:0 18px 36px rgba(0,0,0,0.55);
+    filter:brightness(1.05);
+}
+.cat-button.cars{ background:#ff6b6b; color:#fff }
+.cat-button.computers{ background:#4d79ff; color:#fff }
+.cat-button.phones{ background:#9b59b6; color:#fff }
+.cat-button.headphones{ background:#2ecc71; color:#fff }
+.cat-button.shoes{ background:#ff9f43; color:#111 }
+.cat-button.electronics{ background:#17c3b2; color:#05131a }
+
+/* Product pages */
+body.products {
+    background:linear-gradient(180deg,#0b1020,#000);
+    color:#fff;
+    padding:40px 20px;
+    height:auto;
+    align-items:normal;
+}
+.products-wrapper{
+    max-width:1200px;
+    margin:0 auto;
+}
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-top:24px;
+    max-width:980px;
+    margin-left:auto;
+    margin-right:auto;
+}
+.product-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.04);
+    padding:12px;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    align-items:center;
+    text-align:center;
+}
+.product-img{
+    width:100%;
+    height:200px;
+    border-radius:8px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.04));
+    overflow:hidden;
+}
+.product-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.product-title{ font-weight:700 }
+.product-price{ color:#9bd; font-weight:700 }
+
+/* Carousel */
+.carousel{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto 18px;
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+}
+.carousel .slides{
+    display:flex;
+    transition:transform .5s ease;
+}
+.carousel .slide{
+    min-width:100%;
+    padding:28px;
+    box-sizing:border-box;
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+.slide .thumb{ width:200px; height:120px; border-radius:8px; background:rgba(255,255,255,0.03); display:flex; align-items:center; justify-content:center }
+.slide .meta{ color:rgba(255,255,255,0.9) }
+.carousel .controls{
+    position:absolute;
+    top:50%;
+    left:0; right:0;
+    display:flex;
+    justify-content:space-between;
+    transform:translateY(-50%);
+    pointer-events:none;
+}
+.exit-button{
+    position:fixed;
+    top:12px;
+    right:12px;
+    z-index:400;
+    background:rgba(255,255,255,0.95);
+    color:#111;
+    padding:8px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+.exit-button:hover{ transform:translateY(-3px); filter:brightness(.98) }
+
+.carousel button{ pointer-events:auto; background:rgba(0,0,0,0.4); border:0; color:#fff; padding:8px 12px; margin:0 8px; border-radius:8px }

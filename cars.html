@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cars</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="products">
+    <a class="exit-button" href="index.html">Exit</a>
+    <div class="products-wrapper">
+        <div class="carousel">
+            <div class="slides"></div>
+            <div class="controls">
+                <button class="prev">◀</button>
+                <button class="next">▶</button>
+            </div>
+        </div>
+        <h1>Cars — 20 products</h1>
+        <div class="products-grid"></div>
+    </div>
+    <script>
+        (function(){
+            const carousel = document.querySelector('.carousel');
+            const slides = carousel.querySelector('.slides');
+            const featured = ['Sports Car','Electric','SUV','Convertible','Classic'];
+            featured.forEach((t,i)=>{
+                const s = document.createElement('div'); s.className='slide';
+                s.innerHTML = `<div class="thumb">${t}</div><div class="meta"><h3>${t}</h3><p>Featured car ${i+1}</p></div>`;
+                slides.appendChild(s);
+            });
+            let idx=0, total=featured.length; function show(i){ slides.style.transform = `translateX(-${i*100}%)`; }
+            carousel.querySelector('.next').addEventListener('click', ()=>{ idx=(idx+1)%total; show(idx); });
+            carousel.querySelector('.prev').addEventListener('click', ()=>{ idx=(idx-1+total)%total; show(idx); });
+            let auto = setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500);
+            carousel.addEventListener('mouseenter', ()=>clearInterval(auto));
+            carousel.addEventListener('mouseleave', ()=> auto=setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500));
+        })();
+
+        (function(){
+            const items = [
+                ['Model S', 89999],['Model 3', 42999],['Mustang GT', 55999],['Civic LX', 23999],['Camry SE', 27999],
+                ['Corolla', 19999],['Accord', 24999],['Altima', 22999],['Explorer', 34999],['Escape', 26999],
+                ['F-150', 39999],['Silverado', 41999],['Ram 1500', 42999],['Wrangler', 31999],['Cherokee', 27999],
+                ['Charger', 29999],['Challenger', 31999],['Taycan', 99999],['Leaf', 31999],['Ioniq 5', 44999]
+            ];
+            const grid = document.querySelector('.products-grid');
+            items.forEach(([name,price])=>{
+                const imageUrl = `https://dummyimage.com/400x260/0d1c2d/ffffff&text=${encodeURIComponent(name)}`;
+                const card = document.createElement('div');
+                card.className='product-card';
+                card.innerHTML = `<div class="product-img"><img src="${imageUrl}" alt="${name}" loading="lazy"></div><div class="product-title">${name}</div><div class="product-price">Ksh ${price.toLocaleString()}</div>`;
+                grid.appendChild(card);
+            });
+        })();
+    </script>
+</body>
+</html>

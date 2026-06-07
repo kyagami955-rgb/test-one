@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shoes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="products">
+    <a class="exit-button" href="index.html">Exit</a>
+    <div class="products-wrapper">
+        <div class="carousel">
+            <div class="slides"></div>
+            <div class="controls">
+                <button class="prev">◀</button>
+                <button class="next">▶</button>
+            </div>
+        </div>
+        <h1>Shoes — 20 products</h1>
+        <div class="products-grid"></div>
+    </div>
+    <script>
+        (function(){
+            const carousel = document.querySelector('.carousel');
+            const slides = carousel.querySelector('.slides');
+            const featured = ['Running','Casual','Formal','Trail','Sneakers'];
+            featured.forEach((t,i)=>{
+                const s = document.createElement('div'); s.className='slide';
+                s.innerHTML = `<div class="thumb">${t}</div><div class="meta"><h3>${t}</h3><p>Featured shoe ${i+1}</p></div>`;
+                slides.appendChild(s);
+            });
+            let idx=0, total=featured.length; function show(i){ slides.style.transform = `translateX(-${i*100}%)`; }
+            carousel.querySelector('.next').addEventListener('click', ()=>{ idx=(idx+1)%total; show(idx); });
+            carousel.querySelector('.prev').addEventListener('click', ()=>{ idx=(idx-1+total)%total; show(idx); });
+            let auto = setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500);
+            carousel.addEventListener('mouseenter', ()=>clearInterval(auto));
+            carousel.addEventListener('mouseleave', ()=> auto=setInterval(()=>{ idx=(idx+1)%total; show(idx); },3500));
+        })();
+
+        (function(){
+            const items = [
+                ['Air Max 90', 120],['UltraBoost', 180],['Chuck Taylor', 55],['Yeezy Boost', 220],['Old Skool', 65],
+                ['Gel-Kayano', 160],['Pegasus', 110],['Stan Smith', 85],['Cortez', 75],['Blazer Mid', 95],
+                ['Trail Runner', 130],['Desert Boot', 140],['Chelsea Boot', 150],['Loafers', 90],['Derby', 110],
+                ['Oxford', 130],['Hiking Pro', 160],['Boat Shoe', 70],['Slip On', 60],['Sandals', 40]
+            ];
+            const grid = document.querySelector('.products-grid');
+            items.forEach(([name,price])=>{
+                const imageUrl = `https://dummyimage.com/400x260/0d1c2d/ffffff&text=${encodeURIComponent(name)}`;
+                const card = document.createElement('div');
+                card.className='product-card';
+                card.innerHTML = `<div class="product-img"><img src="${imageUrl}" alt="${name}" loading="lazy"></div><div class="product-title">${name}</div><div class="product-price">Ksh ${price.toLocaleString()}</div>`;
+                grid.appendChild(card);
+            });
+        })();
+    </script>
+</body>
+</html>
